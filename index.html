@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenFit Lifestyle - Authorized Forever Living Dealer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        zenGreen: '#1b4332',
+                        zenLight: '#d8f3dc',
+                        zenAccent: '#52b788',
+                        zenDark: '#081c15',
+                        zenGold: '#d4af37'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f4f7f4;
+            color: #2d3748;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(27, 67, 50, 0.95) 0%, rgba(8, 28, 21, 0.98) 100%), url('https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(27, 67, 50, 0.08), 0 8px 10px -6px rgba(27, 67, 50, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Top Bar -->
+    <div class="bg-zenDark text-emerald-100 text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2">
+                <span class="bg-zenAccent text-white px-2 py-0.5 rounded font-semibold text-xs uppercase tracking-wide">Authorized Dealer</span>
+                <span>Forever Living Products | Health & Wellness Experts</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1 text-zenLight"><i class="fa-solid fa-gift text-zenGold"></i> Free Expert Health & Wellness Tips with Every Order!</span>
+                <!-- Masked Contact Us Button (No phone number shown directly) -->
+                <button onclick="openWhatsAppDirect()" class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 transition shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> Contact Us
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo & Name -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-full bg-zenGreen flex items-center justify-center text-white font-bold text-xl shadow-md border-2 border-zenAccent overflow-hidden">
+                    <img src="logo_.jpeg" alt="ZenFit Lifestyle Logo" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <span class="text-2xl font-800 text-zenGreen tracking-tight block leading-none">ZenFit <span class="text-zenAccent font-600">Lifestyle</span></span>
+                    <span class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Authorized Forever Dealer</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links & Socials -->
+            <div class="hidden md:flex items-center gap-6">
+                <a href="#products" class="text-slate-600 hover:text-zenGreen font-medium text-sm transition">Products Catalog</a>
+                <a href="#reviews" class="text-slate-600 hover:text-zenGreen font-medium text-sm transition">Customer Reviews</a>
+                <a href="#benefits" class="text-slate-600 hover:text-zenGreen font-medium text-sm transition">Why Choose Us</a>
+                <div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+                    <a href="https://instagram.com" target="_blank" class="w-8 h-8 rounded-full bg-pink-50 text-pink-600 flex items-center justify-center hover:bg-pink-600 hover:text-white transition" title="Instagram">
+                        <i class="fa-brands fa-instagram text-sm"></i>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center hover:bg-blue-600 hover:text-white transition" title="Facebook">
+                        <i class="fa-brands fa-facebook-f text-sm"></i>
+                    </a>
+                    <a href="https://youtube.com" target="_blank" class="w-8 h-8 rounded-full bg-red-50 text-red-600 flex items-center justify-center hover:bg-red-600 hover:text-white transition" title="YouTube">
+                        <i class="fa-brands fa-youtube text-sm"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Cart Trigger Button -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleCartDrawer()" class="relative bg-zenGreen hover:bg-zenDark text-white px-4 py-2.5 rounded-xl font-medium text-sm flex items-center gap-2 shadow-md transition transform active:scale-95">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="hidden sm:inline">Cart</span>
+                    <span id="cart-badge" class="absolute -top-2 -right-2 bg-amber-500 text-white text-xs w-6 h-6 rounded-full flex items-center justify-center font-bold shadow">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-20 px-4 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-emerald-900/80 border border-emerald-500/30 text-emerald-300 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-6">
+                    <i class="fa-solid fa-shield-check text-zenAccent"></i> Official Forever Living Authorized Dealer
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                    Transform Your Health & Wellness with <span class="text-emerald-400">ZenFit Lifestyle</span>
+                </h1>
+                <p class="text-lg text-emerald-100/90 mb-8 font-normal leading-relaxed">
+                    Discover 100% authentic Forever Living health, wellness, and personal care products. Order today to receive customized expert health guidance, diet tips, and wellness coaching directly from certified experts!
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#products" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition flex items-center gap-3">
+                        <i class="fa-solid fa-bag-shopping"></i> Explore All 40+ Products
+                    </a>
+                    <button onclick="openWhatsAppDirect()" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-6 py-4 rounded-xl backdrop-blur-sm transition flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-green-400 text-lg"></i> Contact Us on WhatsApp
+                    </button>
+                </div>
+
+                <div class="mt-12 pt-8 border-t border-emerald-800/60 grid grid-cols-3 gap-4 text-center sm:text-left">
+                    <div>
+                        <p class="text-2xl font-bold text-white">40+</p>
+                        <p class="text-xs text-emerald-300 font-medium">Genuine Products</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-white">100%</p>
+                        <p class="text-xs text-emerald-300 font-medium">Authorized Quality</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-white">Free</p>
+                        <p class="text-xs text-emerald-300 font-medium">Health & Diet Tips</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative flex justify-center">
+                <div class="relative w-full max-w-md bg-gradient-to-br from-emerald-800/50 to-zenDark/80 p-8 rounded-3xl border border-emerald-500/20 shadow-2xl backdrop-blur-xl">
+                    <div class="absolute -top-4 -right-4 bg-amber-500 text-slate-900 font-extrabold text-xs px-4 py-2 rounded-full shadow-lg uppercase tracking-wider">
+                        Special Offer
+                    </div>
+                    <div class="w-20 h-20 bg-zenGreen rounded-2xl mx-auto flex items-center justify-center mb-6 border-2 border-emerald-400 shadow-lg overflow-hidden">
+                        <img src="logo_.jpeg" alt="ZenFit Logo" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-2xl font-bold text-center text-white mb-2">ZenFit Wellness Package</h3>
+                    <p class="text-emerald-200 text-center text-sm mb-6">Get personalized consultation, daily routine guidance, and expert diet plans with your order.</p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center gap-3 text-sm text-emerald-100 bg-emerald-900/40 p-3 rounded-xl border border-emerald-500/10">
+                            <i class="fa-solid fa-check-circle text-emerald-400 text-lg"></i>
+                            <span>Direct WhatsApp instant ordering</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-emerald-100 bg-emerald-900/40 p-3 rounded-xl border border-emerald-500/10">
+                            <i class="fa-solid fa-check-circle text-emerald-400 text-lg"></i>
+                            <span>Comprehensive 3-point product guide per item</span>
+                        </div>
+                    </div>
+                    <a href="#products" class="block w-full bg-emerald-500 hover:bg-emerald-600 text-white text-center font-bold py-3.5 rounded-xl transition shadow-lg">
+                        Shop Collection Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Channels Banner -->
+    <section class="bg-zenGreen py-6 px-4 text-white">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-amber-400 text-xl">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-base">Join Our Digital Wellness Community</h4>
+                    <p class="text-xs text-emerald-200">Watch our reels, workout videos, and product tips on social media!</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="https://instagram.com" target="_blank" class="bg-white/10 hover:bg-pink-600 text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition">
+                    <i class="fa-brands fa-instagram"></i> Instagram
+                </a>
+                <a href="https://facebook.com" target="_blank" class="bg-white/10 hover:bg-blue-600 text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition">
+                    <i class="fa-brands fa-facebook-f"></i> Facebook
+                </a>
+                <a href="https://youtube.com" target="_blank" class="bg-white/10 hover:bg-red-600 text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition">
+                    <i class="fa-brands fa-youtube"></i> YouTube
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Products Section -->
+    <main id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-zenAccent font-bold text-sm tracking-wider uppercase bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Catalog 2026</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-zenGreen mt-3 mb-4">Our Complete Authorized Product Range</h2>
+            <p class="text-slate-600 text-sm sm:text-base">Browse our full catalog of 40+ Forever Living products. Each item includes individual pricing and complete details.</p>
+        </div>
+
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Injected via JavaScript -->
+        </div>
+    </main>
+
+    <!-- CUSTOMER REVIEWS SECTION -->
+    <section id="reviews" class="bg-white py-16 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-zenAccent font-bold text-sm tracking-wider uppercase bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Testimonials</span>
+                <h2 class="text-3xl font-extrabold text-zenGreen mt-3 mb-4">Customer Reviews & Experiences</h2>
+                <p class="text-slate-600">See what our customers say about ZenFit Lifestyle products and expert health tips.</p>
+            </div>
+
+            <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12"></div>
+
+            <div class="max-w-2xl mx-auto bg-emerald-50/50 p-8 rounded-3xl border border-emerald-200 shadow-sm">
+                <h3 class="text-xl font-bold text-zenGreen mb-4 text-center">Share Your Experience / Add Review</h3>
+                <form id="review-form" onsubmit="submitReview(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
+                            <input type="text" id="review-name" required placeholder="Enter your name" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-zenGreen">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Rating (Stars)</label>
+                            <select id="review-rating" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-zenGreen">
+                                <option value="5">★★★★★ (5.0 - Excellent)</option>
+                                <option value="4.5">★★★★☆ (4.5 - Very Good)</option>
+                                <option value="4">★★★★☆ (4.0 - Good)</option>
+                                <option value="3.5">★★★☆☆ (3.5 - Satisfactory)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Product / Topic</label>
+                        <input type="text" id="review-product" required placeholder="e.g., Aloe Vera Gel" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-zenGreen">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Your Review & Feedback</label>
+                        <textarea id="review-text" required rows="3" placeholder="Write your review here..." class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-zenGreen"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-zenGreen hover:bg-zenDark text-white font-bold py-3 rounded-xl shadow transition text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-star text-amber-400"></i> Publish Your Review
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose ZenFit -->
+    <section id="benefits" class="bg-slate-50 py-16 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-zenAccent font-bold text-sm tracking-wider uppercase bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Excellence & Trust</span>
+                <h2 class="text-3xl font-extrabold text-zenGreen mt-3 mb-4">Why Order From ZenFit Lifestyle?</h2>
+                <p class="text-slate-600">We ensure you get genuine products accompanied by professional wellness coaching.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 text-center card-shadow">
+                    <div class="w-14 h-14 bg-zenGreen text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-6 shadow-md">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-zenGreen mb-3">100% Authorized Dealer</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Directly sourced genuine Forever Living products ensuring top-tier quality and safety standards.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 text-center card-shadow">
+                    <div class="w-14 h-14 bg-zenGreen text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-6 shadow-md">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-zenGreen mb-3">Extra Health & Diet Tips</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Receive personalized wellness guidance, routine advice, and diet tips with every order placed.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 text-center card-shadow">
+                    <div class="w-14 h-14 bg-zenGreen text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-6 shadow-md">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-zenGreen mb-3">Direct WhatsApp Orders</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Seamlessly place your order through our automated WhatsApp checkout system for fast processing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zenDark text-slate-300 py-16 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+            <div class="md:col-span-1">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-zenGreen flex items-center justify-center text-white font-bold text-lg overflow-hidden border border-emerald-400">
+                        <img src= "logo_.jpeg" alt="ZenFit Logo" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-xl font-800 text-white tracking-tight">ZenFit Lifestyle</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                    Authorized Forever Living Products dealer specializing in health, wellness, personal care, and fitness solutions.
+                </p>
+                <div class="flex items-center gap-3">
+                    <a href="https://instagram.com" target="_blank" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-pink-600 text-white flex items-center justify-center transition">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-blue-600 text-white flex items-center justify-center transition">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://youtube.com" target="_blank" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-red-600 text-white flex items-center justify-center transition">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">Quick Links</h4>
+                <ul class="space-y-2.5 text-xs">
+                    <li><a href="#products" class="hover:text-emerald-400 transition">All 40+ Products</a></li>
+                    <li><a href="#reviews" class="hover:text-emerald-400 transition">Customer Reviews</a></li>
+                    <li><a href="#benefits" class="hover:text-emerald-400 transition">Why Choose ZenFit</a></li>
+                    <li><button onclick="openWhatsAppDirect()" class="hover:text-emerald-400 transition text-left">Contact Us via WhatsApp</button></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">Social Channels</h4>
+                <ul class="space-y-2.5 text-xs">
+                    <li><a href="https://instagram.com" target="_blank" class="hover:text-pink-400 transition flex items-center gap-2"><i class="fa-brands fa-instagram text-pink-500"></i> Instagram Reels & Updates</a></li>
+                    <li><a href="https://facebook.com" target="_blank" class="hover:text-blue-400 transition flex items-center gap-2"><i class="fa-brands fa-facebook text-blue-500"></i> Facebook Community</a></li>
+                    <li><a href="https://youtube.com" target="_blank" class="hover:text-red-400 transition flex items-center gap-2"><i class="fa-brands fa-youtube text-red-500"></i> YouTube Fitness Videos</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">Support & Ordering</h4>
+                <p class="text-xs text-slate-400 mb-4">Click below to connect with our official contact desk (No direct number shown):</p>
+                <button onclick="openWhatsAppDirect()" class="bg-green-600 hover:bg-green-700 text-white w-full py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow transition">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Contact Us on WhatsApp
+                </button>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-8 border-t border-slate-800 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 ZenFit Lifestyle. Authorized Forever Living Dealer. All rights reserved.</p>
+            <p class="text-emerald-400 font-medium">Extra Health & Wellness Tips Provided With Every Order</p>
+        </div>
+    </footer>
+
+    <!-- CART / CHECKOUT SLIDE-OVER DRAWER -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="toggleCartDrawer()"></div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col">
+                <div class="bg-zenGreen text-white px-6 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-cart-shopping text-emerald-300"></i>
+                        <h3 class="font-bold text-lg">Your Shopping Cart</h3>
+                    </div>
+                    <button onclick="toggleCartDrawer()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Selected Products</h4>
+                        <div id="cart-items-container" class="space-y-3"></div>
+                        <div id="empty-cart-msg" class="text-center py-12 text-slate-400">
+                            <i class="fa-solid fa-basket-shopping text-4xl mb-3 text-slate-300"></i>
+                            <p class="text-sm">Your cart is empty. Add products to order.</p>
+                        </div>
+                    </div>
+
+                    <div id="checkout-section" class="border-t border-slate-200 pt-6 hidden">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Delivery & Contact Details</h4>
+                        <form id="order-form" onsubmit="placeOrder(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+                                <input type="text" id="cust-name" required placeholder="Enter your full name" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-zenGreen">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number</label>
+                                <input type="tel" id="cust-phone" required placeholder="Enter your 10-digit mobile number" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-zenGreen">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Delivery Address</label>
+                                <textarea id="cust-address" required rows="2" placeholder="House no, Street, Landmark, City" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-zenGreen"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Pin Code</label>
+                                <input type="text" id="cust-pincode" required placeholder="6-digit Pin Code" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-zenGreen">
+                            </div>
+
+                            <div class="bg-emerald-50 p-3.5 rounded-xl border border-emerald-200 text-xs text-emerald-800 flex items-start gap-2">
+                                <i class="fa-solid fa-gift text-zenGold mt-0.5"></i>
+                                <span>Free health & wellness tips will be included with your order via WhatsApp!</span>
+                            </div>
+
+                            <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i> Place Order via WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="cart-footer" class="border-t border-slate-200 p-4 bg-slate-50 hidden">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-semibold text-slate-600">Total Items:</span>
+                        <span id="cart-total-count" class="text-base font-bold text-zenGreen">0</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-sm font-semibold text-slate-600">Total Price:</span>
+                        <span id="cart-total-price" class="text-lg font-extrabold text-zenGreen">₹0</span>
+                    </div>
+                    <button id="proceed-to-checkout-btn" onclick="showCheckoutForm()" class="w-full bg-zenGreen hover:bg-zenDark text-white font-bold py-3 rounded-xl shadow transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-right"></i> Proceed to Order Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL MODAL WITH "MORE DETAILS" TOGGLE -->
+    <div id="product-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="closeProductModal()"></div>
+        <div class="min-h-screen px-4 text-center flex items-center justify-center">
+            <div class="inline-block w-full max-w-2xl bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all my-8 relative">
+                <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <div class="bg-emerald-900/10 flex items-center justify-center p-6 relative">
+                        <img id="modal-img" src="" alt="Product" class="w-full h-64 object-cover rounded-2xl shadow-md">
+                        <span class="absolute bottom-4 left-4 bg-zenGreen text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Forever Living</span>
+                    </div>
+                    <div class="p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-xs font-semibold text-zenAccent uppercase tracking-widest">Authorized Product</span>
+                                <span id="modal-price" class="text-sm font-extrabold text-zenGreen bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200"></span>
+                            </div>
+                            <h3 id="modal-title" class="text-2xl font-extrabold text-zenGreen mt-1 mb-3"></h3>
+                            
+                            <div class="space-y-3 text-xs sm:text-sm mb-6">
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                                    <p class="font-bold text-zenGreen mb-1 flex items-center gap-2"><i class="fa-solid fa-circle-check text-zenAccent"></i> 1. Benefits & Suitable Users:</p>
+                                    <p id="modal-benefits" class="text-slate-600 mb-2"></p>
+                                    
+                                    <!-- More Details Toggle Button -->
+                                    <button onclick="toggleMoreDetails()" id="more-details-toggle-btn" class="text-xs font-bold text-zenGreen bg-emerald-100/70 hover:bg-emerald-200 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 mt-2">
+                                        <i class="fa-solid fa-chevron-down text-[10px]"></i> <span id="more-details-btn-text">More Details</span>
+                                    </button>
+
+                                    <!-- More Details Expandable Content (Hidden by default) -->
+                                    <div id="more-details-content" class="hidden mt-3 pt-3 border-t border-slate-200 text-slate-600 space-y-2 text-xs">
+                                        <p><strong>Detailed Specifications:</strong> 100% genuine Forever Living formulation manufactured under strict quality standards.</p>
+                                        <p><strong>Additional Guidance:</strong> For optimal results, combine with proper daily hydration and our complimentary expert wellness tips.</p>
+                                        <p><strong>Storage Instructions:</strong> Store in a cool, dry place away from direct sunlight.</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                                    <p class="font-bold text-zenGreen mb-1 flex items-center gap-2"><i class="fa-solid fa-book-open text-zenAccent"></i> 2. How to Use:</p>
+                                    <p id="modal-usage" class="text-slate-600"></p>
+                                </div>
+                                <div class="bg-red-50/50 p-3.5 rounded-xl border border-red-100">
+                                    <p class="font-bold text-red-700 mb-1 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-red-500"></i> 3. Who Cannot Use:</p>
+                                    <p id="modal-notuse" class="text-slate-600"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3 pt-4 border-t border-slate-100">
+                            <button id="modal-add-btn" onclick="" class="flex-1 bg-zenGreen hover:bg-zenDark text-white font-bold py-3 rounded-xl transition text-sm flex items-center justify-center gap-2 shadow">
+                                <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                            </button>
+                            <button onclick="closeProductModal(); toggleCartDrawer();" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-3 rounded-xl transition text-sm">
+                                View Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        const products = [
+            { id: 1, name: "1. Dream by Forever", category: "Fragrance & Personal Care", img: "1 Dream by forever.jpeg", price: 1299, rating: 4.5, benefits: "Provides a refreshing, sophisticated, and long-lasting floral fragrance. Ideal for daily wear and special occasions. Suitable for adults and teens.", usage: "Spray lightly on pulse points such as wrists, neck, and behind ears from a distance of 15 cm.", notuse: "Avoid direct spraying on broken skin, open wounds, or near the eyes. Keep out of reach of infants." },
+            { id: 2, name: "2. Desire by Forever", category: "Fragrance & Personal Care", img: "2 desire by forever.jpeg", price: 1399, rating: 4.2, benefits: "Exquisite and alluring scent designed to elevate confidence and mood. Suitable for men and women for all-day freshness.", usage: "Apply on clean skin or clothing at pulse points as needed.", notuse: "Individuals with severe fragrance allergies or hypersensitive skin should perform a patch test first." },
+            { id: 3, name: "3. Aloevera Tooth Gel", category: "Oral & Personal Care", img: "3.jpg", price: 749, rating: 4.6, benefits: "Fluoride-free formula with pure aloe vera and bee propolis. Soothes gums, whitens teeth naturally, and provides fresh breath. Suitable for the entire family.", usage: "Brush thoroughly after meals or at least twice a day, or as recommended by a dentist.", notuse: "Not recommended for children under 2 years without adult supervision or those allergic to bee products." },
+            { id: 4, name: "4. Forever Face Wash", category: "Skincare", img: "4 Radiance by forever face wash.jpg", price: 1150, rating: 4.3, benefits: "Gently cleanses dirt and impurities while maintaining natural moisture balance. Enhances skin glow. Suitable for all skin types.", usage: "Lather a small amount with water, gently massage onto wet face in circular motions, and rinse thoroughly.", notuse: "Avoid direct contact with eyes. Discontinue use if severe irritation or allergic reaction occurs." },
+            { id: 5, name: "5. Radiance by Forever Mud Scrub", category: "Skincare", img: "5 radiance by forever mud scrub.jpg", price: 1250, rating: 4.0, benefits: "Deep cleansing mineral mud scrub removes dead skin cells, unclogs pores, and revitalizes complexion. Suitable for normal to oily skin.", usage: "Apply gently on damp face/body avoiding eye area, massage softly for 2 minutes, and rinse with warm water once a week.", notuse: "Not suitable for extremely sensitive, inflamed, or acne-broken skin." },
+            { id: 6, name: "6. Aloe avocado face and body soap", category: "Skincare & Bath", img: "6 Aloe avocado face and body soap.jpg", price: 650, rating: 4.7, benefits: "Made with 100% pure avocado butter and aloe vera. Nourishes dry skin, leaves it soft and supple. Suitable for all skin types.", usage: "Work into a rich lather with water, massage over face and body, and rinse off completely.", notuse: "For external use only. Avoid getting into eyes." },
+ { id: 8, name: "8. Forever bhringraj oil", category: "Hair Care", img: "8 forever bhringraj oil.jpg", price: 950, rating: 4.1, benefits: "Traditional herbal blend infused with pure aloe to nourish hair roots, reduce hair fall, and promote healthy hair growth. Suitable for all hair types.", usage: "Massage gently into scalp and hair roots using fingertips. Leave for at least an hour or overnight before washing.", notuse: "Avoid use if allergic to specific herbal extracts or if scalp has severe open wounds." },
+           
+           
+            { id: 7, name: "7. Forever aloe turm", category: "Health & Immunity", img: "9 foreer aloe turm.jpg", price: 1450, rating: 4.4, benefits: "Combines the power of pure aloe vera and natural turmeric extract to boost immunity, reduce inflammation, and support overall wellness. Suitable for adults.", usage: "Take as directed by health advisors or mix with water/juice daily.", notuse: "Pregnant women and individuals on heavy blood-thinning medication should consult their doctor before consumption." },
+            { id: 8, name: "8. Aloe vera gel", category: "Health Drinks", img: "10 Aloe vera gel.jpeg", price: 1789, rating: 4.9, benefits: "99.7% inner leaf aloe vera gel supports digestive health, nutrient absorption, and natural immune system. Suitable for adults and children above 12.", usage: "Drink 30 to 60 ml twice daily before meals. Shake well before use. Refrigerate after opening.", notuse: "Not recommended for infants or pregnant women without medical consultation." },
+           
+            { id: 9, name: "9. Aloe vera beri", category: "Health Drinks", img: "12 aloe vera beri.png", price: 1789, rating: 4.3, benefits: "Delicious blend of aloe vera with the sweet, tangy taste of cranberries and apples. Supports urinary tract health and digestion. Suitable for all ages.", usage: "Drink 30 to 60 ml daily, chilled. Shake before opening.", notuse: "Diabetic individuals should monitor sugar intake as it contains natural fruit extracts." },
+            { id: 10, name: "10. Aloe vera mango 1 L", category: "Health Drinks", img: "13.png", price: 1850, rating: 4.5, benefits: "Refreshing aloe vera gel infused with natural tropical mango puree. Packed with vitamins and antioxidants. Suitable for everyone.", usage: "Consume 30-60 ml daily. Can be enjoyed on its own or mixed with water/juice.", notuse: "Persons with specific mango or latex allergies should avoid." },
+            { id: 11, name: "11. Aloe vera pineapple 1 L", category: "Health Drinks", img: "14.png", price: 1850, rating: 4.4, benefits: "Natural aloe vera combined with sweet pineapple juice, providing digestive enzymes and Vitamin C. Suitable for adults and kids.", usage: "Drink 30 to 60 ml daily. Best served chilled.", notuse: "Avoid if allergic to pineapple or citrus-sensitive stomach conditions." },
+            { id: 12, name: "12. Aloe Vera gel tripak pack", category: "Health Drinks", img: "15.png", price: 5200, rating: 4.8, benefits: "Value pack of 3 bottles of pure Aloe Vera Gel for continuous digestive and immune support. Suitable for families.", usage: "30-60 ml daily per person before meals.", notuse: "Not for infants under 1 year of age." },
+            { id: 13, name: "13. Forever bee honey", category: "Natural Foods", img: "16.png", price: 1450, rating: 4.9, benefits: "100% pure, natural energy-boosting honey harvested from pristine environments. Rich in nutrients. Suitable for all ages above 1 year.", usage: "Use as a natural sweetener in tea, warm water, or spread on toast.", notuse: "Never feed honey to infants under 1 year of age due to infant botulism risk." },
+
+            { id: 14, name: "14. Forever tulsi Van honey", category: "Natural Foods", img: "17.png", price: 1550, rating: 4.7, benefits: "Pure honey infused with sacred Holy Basil (Tulsi) extracts for superior immunity and respiratory health. Suitable for the family.", usage: "Take 1 teaspoon directly or mix with warm water daily.", notuse: "Infants under 1 year should not consume honey." },
+
+ { id: 15, name: "15. Forever Fab X Zero Suger Energy Drink Coffee", category: "Weight Management", img: "images.jpg", price: 1650, rating: 4.3, benefits: "Helps suppress appetite and inhibit conversion of carbohydrates into body fat. Suitable for adults seeking weight management.", usage: "Take one capsule 30-60 minutes before meals, three times daily.", notuse: "Not recommended for pregnant or breastfeeding women." },
+
+
+ { id: 16, name: "16. Forever Arctic sea", category: "Health & Nutrition", img: "11 forever Arctic sea.jpg", price: 1950, rating: 4.6, benefits: "Pure omega-3 fatty acids from fish and calamari oil supporting heart, brain, joint, and eye health. Suitable for adults.", usage: "Take 2 softgels twice daily with meals as a dietary supplement.", notuse: "Individuals with fish or seafood allergies or bleeding disorders should consult a physician." },
+            { id: 17, name: "17. Forever Ivision", category: "Health & Nutrition", img: "18 iviasion.png", price: 2150, rating: 4.2, benefits: "Advanced eye health supplement with bilberry, lutein, and zeaxanthin to protect against digital eye strain. Suitable for adults and students.", usage: "Take 2 capsules daily with meals.", notuse: "Pregnant or nursing women should consult their doctor before use." },
+            { id: 18, name: "18. Forever Move", category: "Joint & Bone Health", img: "19 forever move.jpg", price: 2750, rating: 4.6, benefits: "Natural blend of NEM and BioCore curcumin supporting joint mobility, comfort, and flexibility. Suitable for adults and seniors.", usage: "Take 3 softgels daily with water.", notuse: "Not recommended for children or individuals with severe shellfish/egg allergies." },
+          
+            { id: 19, name: "19. Forever C plus", category: "Immunity & Vitamins", img: "21.png", price: 1450, rating: 4.5, benefits: "High-potency Vitamin C bonded with oat bran for sustained immune support and antioxidant protection. Suitable for adults.", usage: "Take one tablet three times daily with meals.", notuse: "Excessive consumption may cause mild stomach upset in sensitive individuals." },
+  { id: 20, name: "20. Forever fiber-orange", category: "Digestive Health", img: "20.png", price: 1350, rating: 4.1, benefits: "Quick-dissolving dietary fiber blend with a refreshing orange flavor to support optimal digestion and gut health. Suitable for adults.", usage: "Mix one packet with water or beverage daily.", notuse: "Take with adequate water; avoid if suffering from acute bowel obstruction." },
+ { id: 21, name: "21. Forever ARGI Plus", category: "Health & Nutrition", img: "7 argi+.png", price: 2499, rating: 4.8, benefits: "Contains L-Arginine and antioxidant vitamins to support cardiovascular health, immune function, and athletic performance. Suitable for adults, athletes, and fitness enthusiasts.", usage: "Mix one packet of ARGI+ with 8 oz (240ml) of water or fruit juice once daily.", notuse: "Not recommended for children, pregnant or nursing women, or individuals with recent heart attack history without consulting a physician." },
+
+ { id: 22, name: "22. Forever lite Ultra kulfi", category: "Weight Management", img:"24 kulfi.png", price: 2150, rating: 4.8, benefits: "Nutritious meal replacement shake in delicious traditional Kulfi flavor. High in protein and vitamins. Suitable for fitness seekers.", usage: "Blend 1 scoop with 300 ml of skimmed milk or soy milk daily.", notuse: "Contains dairy derivatives; avoid if lactose intolerant." },
+                      
+            { id: 23, name: "23. Aloevera body lotion", category: "Skincare", img: "24 aloevera body lotion.jpg", price: 1450, rating: 4.6, benefits: "Deeply moisturizing lotion with pure aloe, jojoba, and vitamin E for smooth skin. Suitable for all skin types.", usage: "Apply generously all over the body after bath or whenever skin feels dry.", notuse: "For external use only." },
+            { id: 24, name: "24. Aloe cooling lotion", category: "Body Care", img: "25 Aloe cooling lotion.jpg", price: 1350, rating: 4.2, benefits: "Soothing formula with menthol and aloe vera to relax tired muscles and joints. Suitable for active adults and athletes.", usage: "Massage generously onto tired muscles as needed.", notuse: "Do not apply near eyes, mucous membranes, or broken skin." },
+            { id: 25, name: "25. Radiance by forever", category: "Skincare", img: "26 forever mosturiser.jpg", price: 1850, rating: 4.5, benefits: "Nourishing facial cream that brightens skin tone and provides deep hydration. Suitable for dry and normal skin.", usage: "Apply gently to face and neck every morning and evening.", notuse: "Avoid direct eye contact." },
+            { id: 26, name: "26. Radiance by forever Toner", category: "Skincare", img: "27 forever Toner.jpg", price: 1650, rating: 4.1, benefits: "Refreshes and tightens pores while balancing skin pH after cleansing. Suitable for all skin types.", usage: "Apply with a cotton pad to face and neck after cleansing.", notuse: "Avoid contact with eyes." },
+            { id: 27, name: "27. Aloe lips with jojoba", category: "Lip Care", img: "28 aloe lips with jojoba.jpg", price: 399, rating: 4.9, benefits: "Soothing lip balm with aloe, jojoba, and beeswax to heal chapped lips and keep them moist. Suitable for everyone.", usage: "Apply to lips regularly throughout the day, especially in dry weather.", notuse: "For external use on lips only." },
+            { id: 28, name: "28. Aloe propolis cream", category: "Skincare", img: "29 aloe propolis cream.jpg", price: 1550, rating: 4.7, benefits: "Rich blend of aloe vera and bee propolis to soothe irritated skin and minor cuts. Suitable for dry and troubled skin.", usage: "Apply liberally to skin areas needing extra care.", notuse: "Avoid if allergic to bee products." },
+            { id: 29, name: "29. Aloe vera jelly", category: "Skincare", img: "30 aloe vera jelly.jpg", price: 1450, rating: 4.8, benefits: "100% stabilized aloe vera gel soothing minor skin irritations and sunburns. Suitable for all skin types.", usage: "Apply generously to affected skin areas as often as needed.", notuse: "For external use only; avoid open bleeding wounds." },
+            { id: 30, name: "30. Aloe moisturizing lotion", category: "Skincare", img: "31 aloe moisturizing lotion.jpg", price: 1450, rating: 4.3, benefits: "Thick moisturizing lotion with collagen and elastin to restore skin elasticity and moisture. Suitable for dry skin.", usage: "Massage onto face, hands, and body until absorbed.", notuse: "For external use only." },
+            { id: 31, name: "31. Aloe heat lotion", category: "Body Care", img: "32 aloe heat lotion.jpg", price: 1350, rating: 4.4, benefits: "Emollient heating lotion providing deep warmth for sore muscles after workout. Suitable for adults and athletes.", usage: "Massage generously onto muscles and joints.", notuse: "Do not use on broken skin or near eyes." },
+            { id: 32, name: "32. Aloe MSM gel", category: "Joint Care", img: "33 Aloe MSM gel.jpg", price: 1950, rating: 4.5, benefits: "Soothing gel combining pure aloe and Methyl Sulfonyl Methane for joint and muscle comfort. Suitable for active individuals.", usage: "Apply liberally and massage into joints and muscles.", notuse: "Avoid eye contact and broken skin." },
+            { id: 33, name: "33. Forever Aloe Scrub", category: "Skincare", img: "34 Forever Aloe Scrub.jpg", price: 1450, rating: 4.2, benefits: "Natural facial and body scrub with jojoba beads to gently exfoliate dead skin. Suitable for all skin types.", usage: "Gently massage in circular motions on wet face/body for 2-3 minutes, then rinse.", notuse: "Do not scrub too hard on sensitive or acne-prone skin." },
+            { id: 34, name: "34. Aloe Jojoba shampoo", category: "Hair Care", img:"35 Aloe Jojoba shampoo.jpg", price: 1550, rating: 4.6, benefits: "pH-balanced formula with pure aloe and jojoba oil to clean and nourish hair, leaving it shiny. Suitable for all hair types.", usage: "Apply to wet hair, massage to create rich lather, and rinse thoroughly.", notuse: "Avoid direct contact with eyes." },
+            { id: 35, name: "35. Aloe Body wash", category: "Bath & Body", img: "36 Aloe Body wash.jpg", price: 1650, rating: 4.7, benefits: "Refreshing body cleanser with aloe and essential oils to cleanse and hydrate skin. Suitable for daily use by all.", usage: "Lather on wet skin using a sponge or hands, then rinse off.", notuse: "For external use only." },
+            { id: 36, name: "37. Aloe liquid soap", category: "Bath & Body", img: "37 Aloe liquid soap.jpg", price: 1550, rating: 4.8, benefits: "Pearlescent, gentle hand and face wash that cleanses without drying. Suitable for the whole family.", usage: "Pump into hands, lather with water, and rinse clean.", notuse: "For external use only." },
+            { id: 38, name: "38. Fastbreak Energy bars", category: "Snacks & Nutrition", img: "38 Fastbreak Energy bars.jpg", price: 350, rating: 4.5, benefits: "Delicious high-energy snack bar packed with protein, vitamins, and minerals. Suitable for athletes and busy professionals.", usage: "Consume as an energy booster between meals or before workouts.", notuse: "Contains soy and peanut derivatives; avoid if allergic." },
+            { id: 39, name: "39. Aloe Harbal infusion", category: "Teas & Beverages", img: "39 Aloe Harbal infusion.jpg", price: 1450, rating: 4.4, benefits: "Caffeine-free herbal tea infused with aloe blossoms, spices, and chamomile for deep relaxation. Suitable for all.", usage: "Steep one tea bag in hot water for 3-5 minutes.", notuse: "Pregnant women should consult physician before regular herbal tea intake." }
+        ];
+
+        let cart = [];
+
+        let reviews = [
+            { name: "Priya Sharma", rating: "★★★★★", product: "Aloe Vera Gel", text: "Amazing product quality! The free health and wellness tips provided with the order really helped improve my digestion." },
+            { name: "Rahul Patel", rating: "★★★★★", product: "Forever ARGI Plus", text: "100% authentic Forever Living products. Fast WhatsApp ordering and great customer support from ZenFit Lifestyle." },
+            { name: "Anita Desai", rating: "★★★★☆", product: "Aloe Avocado Soap", text: "Very gentle on skin and leaves a natural glow. Highly recommend ordering from this authorized dealer!" }
+        ];
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="bg-white rounded-3xl border border-slate-200 card-shadow overflow-hidden flex flex-col justify-between transition hover:-translate-y-1 hover:shadow-xl">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-emerald-50">
+                            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                            <span class="absolute top-3 left-3 bg-zenGreen/90 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full backdrop-blur-sm">${p.category}</span>
+                            <span class="absolute top-3 right-3 bg-amber-400 text-slate-900 text-xs font-extrabold px-2.5 py-1 rounded-full shadow">₹${p.price}</span>
+                            <span class="absolute bottom-3 right-3 bg-white/95 text-slate-900 text-xs font-bold px-2 py-0.5 rounded-lg shadow flex items-center gap-1">
+                                <i class="fa-solid fa-star text-amber-500 text-[10px]"></i> ${p.rating}
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-base text-zenGreen mb-1 line-clamp-1">${p.name}</h3>
+                            <p class="text-xs font-extrabold text-emerald-700 mb-2">Price: ₹${p.price}</p>
+                            <p class="text-xs text-slate-500 line-clamp-2 mb-4">${p.benefits}</p>
+                            
+                            <button onclick="openProductModal(${p.id})" class="text-xs font-bold text-zenAccent hover:text-zenGreen flex items-center gap-1 mb-4">
+                                <i class="fa-solid fa-circle-info"></i> View Benefits, Usage & Restrictions
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0 grid grid-cols-2 gap-2">
+                        <button onclick="addToCart(${p.id})" class="bg-emerald-50 hover:bg-zenGreen hover:text-white text-zenGreen text-xs font-bold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 border border-emerald-200">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                        <button onclick="buyNow(${p.id})" class="bg-zenGreen hover:bg-zenDark text-white text-xs font-bold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-bag-shopping"></i> Order Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderReviews() {
+            const container = document.getElementById('reviews-grid');
+            container.innerHTML = reviews.map(r => `
+                <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-bold text-sm text-zenGreen">${r.name}</span>
+                            <span class="text-amber-500 text-xs">${r.rating}</span>
+                        </div>
+                        <p class="text-xs font-semibold text-zenAccent mb-2">Product: ${r.product}</p>
+                        <p class="text-xs text-slate-600 leading-relaxed italic">"${r.text}"</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200 text-[10px] text-slate-400 flex items-center gap-1">
+                        <i class="fa-solid fa-circle-check text-emerald-600"></i> Verified Customer Review
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function submitReview(e) {
+            e.preventDefault();
+            const name = document.getElementById('review-name').value;
+            const ratingVal = document.getElementById('review-rating').value;
+            let stars = "★★★★★";
+            if (ratingVal === "4.5") stars = "★★★★☆";
+            else if (ratingVal === "4") stars = "★★★★☆";
+            else if (ratingVal === "3.5") stars = "★★★☆☆";
+
+            const product = document.getElementById('review-product').value;
+            const text = document.getElementById('review-text').value;
+
+            reviews.unshift({ name, rating: stars, product, text });
+            renderReviews();
+            document.getElementById('review-form').reset();
+            alert('Thank you! Your review has been successfully published.');
+        }
+
+        function toggleMoreDetails() {
+            const content = document.getElementById('more-details-content');
+            const btnText = document.getElementById('more-details-btn-text');
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                btnText.innerText = "Hide Details";
+            } else {
+                content.classList.add('hidden');
+                btnText.innerText = "More Details";
+            }
+        }
+
+        function openProductModal(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('modal-img').src = p.img;
+            document.getElementById('modal-title').innerText = p.name;
+            document.getElementById('modal-price').innerText = "₹" + p.price;
+            document.getElementById('modal-benefits').innerText = p.benefits;
+            document.getElementById('modal-usage').innerText = p.usage;
+            document.getElementById('modal-notuse').innerText = p.notuse;
+            
+            document.getElementById('more-details-content').classList.add('hidden');
+            document.getElementById('more-details-btn-text').innerText = "More Details";
+
+            document.getElementById('modal-add-btn').setAttribute('onclick', `addToCart(${p.id}); closeProductModal();`);
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        function addToCart(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...p, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`Added "${p.name}" (₹${p.price}) to cart!`);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const totalCountEl = document.getElementById('cart-total-count');
+            const totalPriceEl = document.getElementById('cart-total-price');
+            const container = document.getElementById('cart-items-container');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const cartFooter = document.getElementById('cart-footer');
+            const checkoutSection = document.getElementById('checkout-section');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.innerText = totalItems;
+            totalCountEl.innerText = totalItems;
+            totalPriceEl.innerText = "₹" + totalPrice;
+
+            if (cart.length === 0) {
+                container.innerHTML = '';
+                emptyMsg.classList.remove('hidden');
+                cartFooter.classList.add('hidden');
+                checkoutSection.classList.add('hidden');
+            } else {
+                emptyMsg.classList.add('hidden');
+                cartFooter.classList.remove('hidden');
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="flex items-center gap-3">
+                            <img src="${item.img}" class="w-12 h-12 object-cover rounded-lg">
+                            <div>
+                                <h5 class="font-bold text-xs text-zenGreen line-clamp-1">${item.name}</h5>
+                                <p class="text-xs text-slate-500">₹${item.price} × ${item.qty} = <span class="font-bold text-zenGreen">₹${item.price * item.qty}</span></p>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700 p-2 transition">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function showCheckoutForm() {
+            if (cart.length === 0) return;
+            document.getElementById('checkout-section').classList.remove('hidden');
+            document.getElementById('proceed-to-checkout-btn').classList.add('hidden');
+        }
+
+        function buyNow(id) {
+            cart = [];
+            addToCart(id);
+            toggleCartDrawer();
+            showCheckoutForm();
+        }
+
+        function openWhatsAppDirect() {
+            const phoneNumber = "9429454281";
+            const message = encodeURIComponent("Hello ZenFit Lifestyle, I would like to inquire about Forever Living products and health tips.");
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+
+        function placeOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const address = document.getElementById('cust-address').value;
+            const pincode = document.getElementById('cust-pincode').value;
+
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            let productListStr = cart.map((item, idx) => `${idx + 1}. ${item.name} - ₹${item.price} x ${item.qty} = ₹${item.price * item.qty}`).join('\n');
+            let grandTotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            let message = `*NEW ORDER - ZENFIT LIFESTYLE*\n\n` +
+                          `*Customer Details:*\n` +
+                          `• Name: ${name}\n` +
+                          `• Phone: ${phone}\n` +
+                          `• Address: ${address}\n` +
+                          `• Pin Code: ${pincode}\n\n` +
+                          `*Ordered Products (${cart.reduce((s, i) => s + i.qty, 0)} items):*\n` +
+                          `${productListStr}\n\n` +
+                          `*Total Amount: ₹${grandTotal}*\n\n` +
+                          `_Note: Please include extra health & wellness tips with my order!_`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const phoneNumber = "9429454281";
+            
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+            
+            cart = [];
+            updateCartUI();
+            toggleCartDrawer();
+            document.getElementById('order-form').reset();
+            alert('Order placed successfully! Redirecting to WhatsApp to send your order details.');
+        }
+
+        function showToast(text) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-5 right-5 z-50 bg-zenGreen text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-bold flex items-center gap-2 transform translate-y-10 opacity-0 transition-all duration-300';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-300 text-sm"></i> ${text}`;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 50);
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        window.onload = () => {
+            renderProducts();
+            renderReviews();
+        };
+    </script>
+</body>
+</html>
